@@ -36,6 +36,7 @@ const GENERAL_POLICY_QUESTIONS = [
   "Can I take PTO if I'm new?",
   'How does the Family and Medical Leave Act work?',
   'What benefits does the Employee Assistance Program offer?',
+  'How do I change my direct deposit',
 ];
 
 const SELF_RECORD_QUESTIONS = [
