@@ -59,7 +59,7 @@ const RULES = [
     // Handbook topics. Medical words such as "sick" are left out on purpose:
     // "Is Dan out sick?" must not become PUBLIC.
     pattern:
-      /\b(polic(?:y|ies)|holidays?|enrollment|leave|expenses?|reimburs\w*|receipts?|travel|pto|time\s+off|accru\w*|carry\s+over|401\(?k\)?|retirement|vest\w*|benefits?|insurance|dental|vision)(?!\w)/i,
+      /\b(polic(?:y|ies)|holidays?|enrollment|leave|expenses?|reimburs\w*|receipts?|travel|pto|time\s+off|accru\w*|carry\s+over|401\(?k\)?|retirement|vest\w*|benefits?|insurance|dental|vision|direct\s+deposit)(?!\w)/i,
     tier: TIERS.PUBLIC,
     reason: REASONS.GENERAL_POLICY,
   },
