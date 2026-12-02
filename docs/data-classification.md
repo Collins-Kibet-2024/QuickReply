@@ -22,8 +22,9 @@ Information that applies to all employees and is (or could be) published in the 
 - "How do I submit an expense report?"
 - "How does PTO accrual work?"
 - "What is the 401(k) match?"
+- "How do I change my direct deposit?"
 
-Handbook topics recognized as PUBLIC: policies, holidays, leave, enrollment, expenses and reimbursement, receipts, travel, PTO and time off, accrual and carryover, 401(k) and retirement, vesting, benefits, insurance, dental, vision. Medical words such as "sick" are deliberately not PUBLIC signals.
+Handbook topics recognized as PUBLIC: policies, holidays, leave, enrollment, expenses and reimbursement, receipts, travel, PTO and time off, accrual and carryover, 401(k) and retirement, vesting, benefits, insurance, dental, vision, direct deposit. Medical words such as "sick" are deliberately not PUBLIC signals.
 
 **Bot behavior:** Retrieve matching handbook sections and answer only from them, citing the source. If nothing relevant is found, say so and point to HR.
 
