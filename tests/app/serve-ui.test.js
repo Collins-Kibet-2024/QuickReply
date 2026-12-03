@@ -52,6 +52,15 @@ describe('chat UI static files', () => {
     }
   });
 
+  it('browser code never inserts HTML strings (replies come from the LLM)', async () => {
+    const files = (await readdir(new URL('../../public/', import.meta.url))).filter((f) => f.endsWith('.js'));
+
+    for (const file of files) {
+      const res = await request(setup()).get(`/${file}`);
+      expect(res.text, file).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser/);
+    }
+  });
+
   it('keeps POST /api/chat working alongside the static files', async () => {
     const res = await request(setup()).post('/api/chat').send({ message: 'Is Dan on PTO?' });
 

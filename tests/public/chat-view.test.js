@@ -1,5 +1,75 @@
 import { describe, it, expect } from 'vitest';
-import { isSendable, toBotMessage, errorMessage } from '../../public/chat-view.js';
+import { isSendable, toBotMessage, errorMessage, parseMarkdown } from '../../public/chat-view.js';
+
+const plain = (text) => ({ text, bold: false });
+const bold = (text) => ({ text, bold: true });
+
+describe('parseMarkdown', () => {
+  it('turns plain text into one paragraph', () => {
+    expect(parseMarkdown('Lumen observes 11 paid holidays.')).toEqual([
+      { type: 'paragraph', runs: [plain('Lumen observes 11 paid holidays.')] },
+    ]);
+  });
+
+  it('splits paragraphs on blank lines and keeps single line breaks', () => {
+    expect(parseMarkdown('First line\nsame paragraph\n\nSecond paragraph')).toEqual([
+      { type: 'paragraph', runs: [plain('First line\nsame paragraph')] },
+      { type: 'paragraph', runs: [plain('Second paragraph')] },
+    ]);
+  });
+
+  it('marks **bold** spans', () => {
+    expect(parseMarkdown('You get **15 days** of PTO.')).toEqual([
+      { type: 'paragraph', runs: [plain('You get '), bold('15 days'), plain(' of PTO.')] },
+    ]);
+  });
+
+  it('leaves an unclosed ** as literal text', () => {
+    expect(parseMarkdown('2 ** 3 is not bold')).toEqual([
+      { type: 'paragraph', runs: [plain('2 ** 3 is not bold')] },
+    ]);
+  });
+
+  it('builds a bullet list from "- " and "* " lines, with bold inside items', () => {
+    expect(parseMarkdown('- **0–2 years:** 15 days\n* 3+ years: 20 days')).toEqual([
+      {
+        type: 'list',
+        items: [
+          [bold('0–2 years:'), plain(' 15 days')],
+          [plain('3+ years: 20 days')],
+        ],
+      },
+    ]);
+  });
+
+  it('separates a paragraph from a list that follows it without a blank line', () => {
+    expect(parseMarkdown('PTO by tenure:\n- Year 1: 15 days\n- Year 3: 20 days\n\nSource: PTO policy')).toEqual([
+      { type: 'paragraph', runs: [plain('PTO by tenure:')] },
+      { type: 'list', items: [[plain('Year 1: 15 days')], [plain('Year 3: 20 days')]] },
+      { type: 'paragraph', runs: [plain('Source: PTO policy')] },
+    ]);
+  });
+
+  it('handles CRLF line endings and surrounding whitespace', () => {
+    expect(parseMarkdown('  Intro\r\n\r\n- one\r\n- two  \r\n')).toEqual([
+      { type: 'paragraph', runs: [plain('Intro')] },
+      { type: 'list', items: [[plain('one')], [plain('two')]] },
+    ]);
+  });
+
+  it('keeps HTML as literal text, never as markup', () => {
+    const blocks = parseMarkdown('<img src=x onerror=alert(1)> **<b>hi</b>**');
+
+    expect(blocks).toEqual([
+      { type: 'paragraph', runs: [plain('<img src=x onerror=alert(1)> '), bold('<b>hi</b>')] },
+    ]);
+  });
+
+  it('returns no blocks for empty text', () => {
+    expect(parseMarkdown('')).toEqual([]);
+    expect(parseMarkdown(undefined)).toEqual([]);
+  });
+});
 
 describe('isSendable', () => {
   it.each(['', '   ', '\n\t', undefined, null])('rejects empty input %j', (text) => {
