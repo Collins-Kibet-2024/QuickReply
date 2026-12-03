@@ -24,8 +24,9 @@ Information that applies to all employees and is (or could be) published in the 
 - "What is the 401(k) match?"
 - "How do I change my direct deposit?"
 - "How do I request time off in Workday?"
+- "Where is the onboarding checklist?"
 
-Handbook topics recognized as PUBLIC: policies, holidays, leave, enrollment, expenses and reimbursement, receipts, travel, PTO and time off, accrual and carryover, 401(k) and retirement, vesting, benefits, insurance, dental, vision, direct deposit. Medical words such as "sick" are deliberately not PUBLIC signals.
+Handbook topics recognized as PUBLIC: policies, holidays, leave, enrollment, expenses and reimbursement, receipts, travel, PTO and time off, accrual and carryover, 401(k) and retirement, vesting, benefits, insurance, dental, vision, direct deposit, onboarding. Medical words such as "sick" are deliberately not PUBLIC signals.
 
 **Bot behavior:** Retrieve matching handbook sections and answer only from them, citing the source. If nothing relevant is found, say so and point to HR.
 
@@ -85,6 +86,8 @@ Sometimes employees share their own sensitive situation, e.g., "I'm dealing with
 | "What is Lumen's 401k match?" | PUBLIC | The possessive refers to the company, not a person |
 | "Is Dan on PTO?" | RESTRICTED | A capitalized word mid-sentence is treated as a person's name |
 | "Is Martin Luther King Jr. Day a paid holiday?" | PUBLIC | Holiday, month, weekday, and program names are on the not-a-person list |
+| "Where is the Engineering onboarding checklist?" | RESTRICTED (known over-restriction) | Department names are deliberately not on the not-a-person list, so "Engineering" mid-sentence is treated as a name |
+| "Did my onboarding checklist get completed?" | PUBLIC (known gap) | Should be PERSONAL. The self-record rule does not cover onboarding |
 | "is dan on pto?" | PUBLIC (known gap) | Should be RESTRICTED. Lowercase names are not detected |
 | "What is the PTO policy in California?" | RESTRICTED (known over-restriction) | Places and brands look like names. Add them to the not-a-person list in `src/classifier/person-names.js` when they block real policy questions |
 
