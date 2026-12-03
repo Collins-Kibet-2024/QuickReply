@@ -40,6 +40,7 @@ Information about the person asking, which requires authentication the prototype
 - "When is my next performance review?"
 - "Did my 401k enrollment go through?"
 - "Did my onboarding checklist get completed?"
+- "Did my direct deposit go through?" (but "How do I change my direct deposit?" is PUBLIC)
 
 
 
