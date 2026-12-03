@@ -67,3 +67,18 @@
 - **Plan:** Split F2 into 8 test-first steps, each tied to an AC: section parsing and loading (AC2.1), keyword scoring (AC2.1, AC2.5), the grounded prompt (AC2.3), the Anthropic wrapper (AC2.3), `createApp` with classify-first deflections (AC2.2), PUBLIC answers with sources and the no-match case (AC2.3–AC2.5), error handling and clean logs, and the `server.js` entry point. I/O stays at the edges: retrieval takes sections as an argument, and the LLM client is injected
 - **Implement:** Each step started with a failing test, then the code to make it pass. Added `src/retrieval/`, `src/llm/`, `src/routes/chat.js`, `src/app.js`, `src/server.js`, and the `redactPII` stub. Finished with 8 test files and 117 passing tests, all using a mocked LLM client
 - **Commit:** 16 commits from `0404d6e` to `a9cbf33`, in `(red)`/`(green)` pairs scoped `retrieval`, `llm`, `routes`, and `server`, plus a final `docs:` commit for the CLAUDE.md status and commands. The `git push` deny rule still applies, so the push is done manually
+
+## Session 3 — Dec 3, 2026
+
+**F3: chat UI**
+- `createApp` now serves `public/` with `express.static`, resolved relative to `src/app.js` so it doesn't depend on the working directory
+- `public/index.html` + `styles.css` + `app.js`: plain HTML, CSS and vanilla JS with no build step. The page shows the AC3.3 policy-only notice above the message list
+- `public/chat-view.js` holds the pure helpers (`isSendable`, `toBotMessage`, `errorMessage`), which Vitest unit-tests in node; `app.js` only wires up the DOM
+- Deflections (`kind: deflection`, RESTRICTED) and redirects (`kind: redirect`, PERSONAL) render as amber cards labeled "Contact HR" and "Your records". An unknown `kind` falls back to the deflection card
+- Send is disabled when the input is blank and while a request is pending; a "Thinking…" bubble shows while waiting. Errors (400, 5xx, network) show a friendly message, never server text. All text goes in through `textContent`
+- Tests: `tests/app/serve-ui.test.js` (page, assets, AC3.3 notice, and a guard that no served file contains a key or Anthropic endpoint) and `tests/public/chat-view.test.js`. 153 tests pass
+
+**Verification (Playwright MCP)**
+- Drove the page against a throwaway harness: real app and handbook, fake LLM with a 2.5 s delay that throws on "dental". No real API calls
+- Confirmed: Enter and click both send; blank and whitespace input send nothing; Send and the input are disabled with the loading bubble during a request, and a second click doesn't double-send; RESTRICTED and PERSONAL cards are visually distinct; a 502 and a refused connection both show the friendly error; the only requests are same-origin
+- Open: a live PUBLIC question through the UI with a real key has not been tried

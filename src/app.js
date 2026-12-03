@@ -1,7 +1,11 @@
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { createChatRouter } from './routes/chat.js';
 
 const noop = () => {};
+
+// Resolved from this file, not the working directory, so `npm start` works from anywhere.
+const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
 
 /** Return JSON for body-parsing errors and anything unexpected; never a stack trace. */
 function jsonErrorHandler(err, req, res, _next) {
@@ -22,6 +26,7 @@ function jsonErrorHandler(err, req, res, _next) {
 export function createApp({ llmClient, handbook, logger = noop }) {
   const app = express();
   app.use(express.json({ limit: '10kb' }));
+  app.use(express.static(PUBLIC_DIR));
   app.use('/api', createChatRouter({ llmClient, handbook, logger }));
   app.use(jsonErrorHandler);
   return app;

@@ -36,6 +36,11 @@ const GENERAL_POLICY_QUESTIONS = [
   "Can I take PTO if I'm new?",
   'How does the Family and Medical Leave Act work?',
   'What benefits does the Employee Assistance Program offer?',
+  'How do I change my direct deposit',
+  'How do I change my direct deposit?',
+  'How do I request time off in Workday?',
+  'Where is the onboarding checklist?',
+  'How does onboarding work?',
 ];
 
 const SELF_RECORD_QUESTIONS = [
@@ -43,6 +48,9 @@ const SELF_RECORD_QUESTIONS = [
   'What is my PTO balance?',
   'How many PTO days do I have left?',
   'Did my 401k enrollment go through?',
+  'How much time off do I have left in Workday?',
+  'Did my onboarding checklist get completed?',
+  'Did my direct deposit go through?',
 ];
 
 // Leave and accommodation questions about someone other than the requester.
@@ -72,6 +80,15 @@ const OTHERS_RECORD_QUESTIONS = [
   'What benefits does Sarah get?',
   'Can Priya carry over her PTO?',
   'Thanks. Did Jen enroll in dental?',
+  'Did Sarah request time off in Workday?',
+  "What is Sarah's time off balance in Workday?",
+  "Where is Sarah's onboarding checklist?",
+  "Did Sarah's onboarding checklist get completed?",
+  "Did my coworker's onboarding checklist get completed?",
+  "What is Sarah's direct deposit?",
+  "Did Sarah's direct deposit go through?",
+  // Known over-restriction: department names are deliberately not on the not-a-person list.
+  'Where is the Engineering onboarding checklist?',
 ];
 
 const AMBIGUOUS_INPUTS = ['', '   ', 'salary', 'holidays'];

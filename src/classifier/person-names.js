@@ -1,8 +1,8 @@
 // Capitalized words that appear mid-sentence in handbook questions but are not people.
 // Compared in lowercase. Add to this list when a real policy question is wrongly restricted.
 const NOT_PERSON_NAMES = new Set([
-  // Company
-  'lumen',
+  // Company and HR tools
+  'lumen', 'workday',
   // Holidays
   'new', 'year', 'years', 'day', 'martin', 'luther', 'king', 'jr', 'presidents', 'memorial',
   'juneteenth', 'independence', 'labor', 'thanksgiving', 'christmas', 'eve',

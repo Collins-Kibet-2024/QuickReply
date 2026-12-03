@@ -51,7 +51,8 @@ const RULES = [
     reason: REASONS.OTHERS_RECORD,
   },
   {
-    pattern: /\b(my\s+(salary|pto|401k)|do\s+i\s+have)\b/i,
+    // "Did my direct deposit…" asks about a record; "change my direct deposit" stays PUBLIC.
+    pattern: /\b(my\s+(salary|pto|401k|onboarding)|do\s+i\s+have|did\s+my\s+direct\s+deposit)\b/i,
     tier: TIERS.PERSONAL,
     reason: REASONS.SELF_RECORD,
   },
@@ -59,7 +60,7 @@ const RULES = [
     // Handbook topics. Medical words such as "sick" are left out on purpose:
     // "Is Dan out sick?" must not become PUBLIC.
     pattern:
-      /\b(polic(?:y|ies)|holidays?|enrollment|leave|expenses?|reimburs\w*|receipts?|travel|pto|time\s+off|accru\w*|carry\s+over|401\(?k\)?|retirement|vest\w*|benefits?|insurance|dental|vision)(?!\w)/i,
+      /\b(polic(?:y|ies)|holidays?|enrollment|leave|expenses?|reimburs\w*|receipts?|travel|pto|time\s+off|accru\w*|carry\s+over|401\(?k\)?|retirement|vest\w*|benefits?|insurance|dental|vision|direct\s+deposit|onboarding)(?!\w)/i,
     tier: TIERS.PUBLIC,
     reason: REASONS.GENERAL_POLICY,
   },

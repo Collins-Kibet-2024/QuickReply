@@ -13,7 +13,7 @@ Requirements and classification rules (source of truth; if code disagrees, these
 
 `docs/session-notes.md` is a running log of work sessions. Add an entry when a session finishes meaningful work.
 
-**Status:** F1 (classifier) covers AC1.1, AC1.3, AC1.4, AC1.6, AC1.7, and the leave/accommodation part of AC1.2. F2 (retrieval and `POST /api/chat`) covers AC2.1–AC2.5. F3 (chat UI) is not started. `redactPII` is a no-op until AC1.5.
+**Status:** F1 (classifier) covers AC1.1, AC1.3, AC1.4, AC1.6, AC1.7, and the leave/accommodation part of AC1.2. F2 (retrieval and `POST /api/chat`) covers AC2.1–AC2.5. F3 (chat UI in `public/`, served by `express.static` in `createApp`) covers AC3.1–AC3.3. `redactPII` is a no-op until AC1.5.
 
 This file overrides the generic `~/Desktop/AGENTS.md` (React/Vite/Tailwind stack, colocated tests, issue-scoped commits) wherever they differ.
 
