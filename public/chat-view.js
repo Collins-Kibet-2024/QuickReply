@@ -1,1 +1,39 @@
 // Pure, DOM-free helpers for the chat UI. Unit-tested in tests/public/chat-view.test.js.
+
+export const MAX_MESSAGE_LENGTH = 1000;
+
+const CARD_LABELS = {
+  deflection: 'Contact HR',
+  redirect: 'Your records',
+};
+
+/** True if `text` is worth sending: not blank and within the server's length limit. */
+export function isSendable(text) {
+  if (typeof text !== 'string') return false;
+  return text.trim().length > 0 && text.length <= MAX_MESSAGE_LENGTH;
+}
+
+/**
+ * Map a `POST /api/chat` response body to what the UI renders.
+ * Deflections (RESTRICTED) and redirects (PERSONAL) become cards; answers and
+ * no-match replies are plain. An unknown kind is shown as a deflection card.
+ */
+export function toBotMessage(body) {
+  const kind = body?.kind;
+  const text = typeof body?.answer === 'string' ? body.answer : '';
+
+  if (kind === 'answer' || kind === 'no_match') {
+    return { variant: 'answer', label: null, text, sources: Array.isArray(body.sources) ? body.sources : [] };
+  }
+
+  const variant = kind === 'redirect' ? 'redirect' : 'deflection';
+  return { variant, label: CARD_LABELS[variant], text, sources: [] };
+}
+
+/** A friendly message for a failed request; never the raw server error. */
+export function errorMessage(status) {
+  if (status === 400) {
+    return `Please enter a question under ${MAX_MESSAGE_LENGTH.toLocaleString('en-US')} characters.`;
+  }
+  return "Sorry, I couldn't get an answer right now. Please try again in a moment.";
+}
