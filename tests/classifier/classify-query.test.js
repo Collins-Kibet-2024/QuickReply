@@ -39,6 +39,7 @@ const GENERAL_POLICY_QUESTIONS = [
   'How do I change my direct deposit',
   'How do I request time off in Workday?',
   'Where is the onboarding checklist?',
+  'How does onboarding work?',
 ];
 
 const SELF_RECORD_QUESTIONS = [
@@ -47,6 +48,7 @@ const SELF_RECORD_QUESTIONS = [
   'How many PTO days do I have left?',
   'Did my 401k enrollment go through?',
   'How much time off do I have left in Workday?',
+  'Did my onboarding checklist get completed?',
 ];
 
 // Leave and accommodation questions about someone other than the requester.
@@ -79,6 +81,8 @@ const OTHERS_RECORD_QUESTIONS = [
   'Did Sarah request time off in Workday?',
   "What is Sarah's time off balance in Workday?",
   "Where is Sarah's onboarding checklist?",
+  "Did Sarah's onboarding checklist get completed?",
+  "Did my coworker's onboarding checklist get completed?",
   // Known over-restriction: department names are deliberately not on the not-a-person list.
   'Where is the Engineering onboarding checklist?',
 ];
@@ -145,15 +149,5 @@ describe('classifyQuery', () => {
 
     expect(reasons).toContain(REASONS.OTHERS_COMPENSATION);
     expect(reasons).not.toContain(REASONS.SELF_RECORD);
-  });
-
-  // Known gap: the SELF_RECORD rule only covers "my salary", "my pto", "my 401k" and
-  // "do I have", so the requester's own onboarding status is not recognized as PERSONAL.
-  // Needs its own /tier-fix run.
-  it.skip("AC1.4: requester's own onboarding checklist is PERSONAL", () => {
-    const { tier, reasons } = classifyQuery('Did my onboarding checklist get completed?');
-
-    expect(tier).toBe(TIERS.PERSONAL);
-    expect(reasons).toContain(REASONS.SELF_RECORD);
   });
 });
