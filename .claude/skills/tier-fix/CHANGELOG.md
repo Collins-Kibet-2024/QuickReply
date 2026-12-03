@@ -2,7 +2,7 @@
 
 ## v2 — December 2, 2026
 
-Every change below comes from something observed while building and running v1 (see the HW5 session log).
+Every change below comes from something observed while building and running v1 (see [`docs/hw5/session-log.md`](../../../docs/hw5/session-log.md)).
 
 | Change | What happened in v1 | Why v2 is better |
 | --- | --- | --- |
