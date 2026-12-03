@@ -51,7 +51,8 @@ const RULES = [
     reason: REASONS.OTHERS_RECORD,
   },
   {
-    pattern: /\b(my\s+(salary|pto|401k|onboarding)|do\s+i\s+have)\b/i,
+    // "Did my direct deposit…" asks about a record; "change my direct deposit" stays PUBLIC.
+    pattern: /\b(my\s+(salary|pto|401k|onboarding)|do\s+i\s+have|did\s+my\s+direct\s+deposit)\b/i,
     tier: TIERS.PERSONAL,
     reason: REASONS.SELF_RECORD,
   },
