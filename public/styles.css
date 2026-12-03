@@ -105,6 +105,11 @@ body { margin: 0; }
   text-transform: uppercase;
 }
 
+.msg__body > * { margin: 0; }
+.msg__body > * + * { margin-top: 8px; }
+.msg__body ul { padding-left: 20px; white-space: normal; list-style: disc; }
+.msg__body li + li { margin-top: 2px; }
+
 .msg__sources {
   margin: 8px 0 0;
   padding: 8px 0 0;

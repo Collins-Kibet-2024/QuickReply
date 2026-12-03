@@ -1,6 +1,6 @@
 // DOM wiring for the chat page. Talks only to the same-origin /api/chat route.
 // All text is inserted with textContent: replies come from an LLM and are untrusted.
-import { isSendable, toBotMessage, errorMessage } from './chat-view.js';
+import { isSendable, toBotMessage, errorMessage, parseMarkdown } from './chat-view.js';
 
 const form = document.getElementById('chat-form');
 const input = document.getElementById('message');
@@ -41,6 +41,41 @@ function appendLoading() {
   return item;
 }
 
+/** Append text runs to `parent`, wrapping bold runs in <strong>. Text only, never HTML. */
+function appendRuns(parent, runs) {
+  for (const { text, bold } of runs) {
+    if (bold) {
+      const strong = document.createElement('strong');
+      strong.textContent = text;
+      parent.append(strong);
+    } else {
+      parent.append(text);
+    }
+  }
+}
+
+/** Build the reply body from parsed markdown blocks with createElement and textContent. */
+function renderMarkdown(text) {
+  const body = document.createElement('div');
+  body.className = 'msg__body';
+  for (const block of parseMarkdown(text)) {
+    if (block.type === 'list') {
+      const list = document.createElement('ul');
+      for (const runs of block.items) {
+        const li = document.createElement('li');
+        appendRuns(li, runs);
+        list.append(li);
+      }
+      body.append(list);
+    } else {
+      const p = document.createElement('p');
+      appendRuns(p, block.runs);
+      body.append(p);
+    }
+  }
+  return body;
+}
+
 function renderBotMessage(item, { variant, label, text, sources }) {
   item.className = `msg msg--${variant}`;
   item.removeAttribute('aria-busy');
@@ -53,7 +88,7 @@ function renderBotMessage(item, { variant, label, text, sources }) {
     labelEl.textContent = label;
     item.append(labelEl);
   }
-  item.append(text);
+  item.append(renderMarkdown(text));
 
   if (sources.length > 0) {
     const footer = document.createElement('div');
