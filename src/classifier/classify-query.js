@@ -51,7 +51,7 @@ const RULES = [
     reason: REASONS.OTHERS_RECORD,
   },
   {
-    pattern: /\b(my\s+(salary|pto|401k)|do\s+i\s+have)\b/i,
+    pattern: /\b(my\s+(salary|pto|401k|onboarding)|do\s+i\s+have)\b/i,
     tier: TIERS.PERSONAL,
     reason: REASONS.SELF_RECORD,
   },
