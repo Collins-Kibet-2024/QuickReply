@@ -57,3 +57,12 @@ Issues in **Done** are closed as completed, with a comment that lists the commit
 - **#6 `/tier-fix` skill.** The request listed the custom skill as To-do, but `.claude/skills/tier-fix/` is committed with a v1 (`0f044b5`), a v2 (`a68c9e3`), a changelog, and three runs in history. It is planned as Done. Reopen it and move it to To-do if the HW5 skill deliverable means a different skill.
 - **#7 Web chat UI.** Planned as In Progress as requested, although no UI code is committed yet. The only F3 artifact is `docs/f3-prompts.md`.
 - **#10 sensitive disclosures.** Placed in To-do rather than Backlog, because it is a live privacy gap on a PUBLIC path to the LLM.
+
+## Execution results (Dec 3, 2026)
+
+- **Project:** [QuickReply Scrumboard](https://github.com/users/Collins-Kibet-2024/projects/4) (#4), linked to the repo.
+- **Status field:** the built-in Status field was updated in place with `updateProjectV2Field`. Its options are now exactly Backlog, To-do, In Progress, In Review, Done, so no custom "Stage" field was needed.
+- **Labels:** all nine were created or updated with `--force`.
+- **Issues:** #1–#22 were created in the order of the table above, so the `#` column is the GitHub issue number. All 22 are on the board with the planned Status. #1–#6 are closed as completed, each with a comment listing its commits.
+- **Change during execution:** while the board was being built, F3 work appeared on the local branch `feat/f3-chat-ui` (8 commits, not pushed, no PR). #7 stays **In Progress** and has a comment listing those commits. Move it to **In Review** when a PR is opened.
+- **Commit links:** the commit hashes cited in issues and comments become links on GitHub only after local `main` is pushed. `origin/main` is at `dee1410`.
