@@ -1,3 +1,4 @@
+import { readdir } from 'node:fs/promises';
 import { describe, it, expect, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
@@ -36,6 +37,19 @@ describe('chat UI static files', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/text\/css/);
+  });
+
+  it('serves no API keys or Anthropic endpoints to the browser', async () => {
+    const files = await readdir(new URL('../../public/', import.meta.url));
+    expect(files.length).toBeGreaterThan(0);
+
+    for (const file of files) {
+      const res = await request(setup()).get(`/${file}`);
+      expect(res.status, file).toBe(200);
+      for (const secret of [/ANTHROPIC/i, /sk-ant/i, /api\.anthropic\.com/i, /x-api-key/i]) {
+        expect(res.text, `${file} contains ${secret}`).not.toMatch(secret);
+      }
+    }
   });
 
   it('keeps POST /api/chat working alongside the static files', async () => {
