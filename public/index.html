@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickReply · Lumen HR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="chat">
+    <header class="chat__header">
+      <h1>QuickReply</h1>
+      <p class="chat__subtitle">Lumen Systems HR assistant</p>
+    </header>
+
+    <p class="notice" role="note">
+      I only answer general Lumen policy questions, using the employee handbook.
+      For your own records or anything sensitive, please contact HR.
+    </p>
+
+    <ol id="messages" class="messages" aria-live="polite" aria-label="Conversation"></ol>
+
+    <form id="chat-form" class="composer" autocomplete="off">
+      <label for="message" class="visually-hidden">Your question</label>
+      <input id="message" name="message" type="text" maxlength="1000"
+             placeholder="Ask a policy question, e.g. How many paid holidays do we get?" required>
+      <button id="send" type="submit" disabled>Send</button>
+    </form>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
