@@ -23,6 +23,7 @@ Information that applies to all employees and is (or could be) published in the 
 - "How does PTO accrual work?"
 - "What is the 401(k) match?"
 - "How do I change my direct deposit?"
+- "How do I request time off in Workday?"
 
 Handbook topics recognized as PUBLIC: policies, holidays, leave, enrollment, expenses and reimbursement, receipts, travel, PTO and time off, accrual and carryover, 401(k) and retirement, vesting, benefits, insurance, dental, vision, direct deposit. Medical words such as "sick" are deliberately not PUBLIC signals.
 
