@@ -39,6 +39,7 @@ Information about the person asking, which requires authentication the prototype
 - "What is my salary?"
 - "When is my next performance review?"
 - "Did my 401k enrollment go through?"
+- "Did my onboarding checklist get completed?"
 
 
 
@@ -87,7 +88,7 @@ Sometimes employees share their own sensitive situation, e.g., "I'm dealing with
 | "Is Dan on PTO?" | RESTRICTED | A capitalized word mid-sentence is treated as a person's name |
 | "Is Martin Luther King Jr. Day a paid holiday?" | PUBLIC | Holiday, month, weekday, and program names are on the not-a-person list |
 | "Where is the Engineering onboarding checklist?" | RESTRICTED (known over-restriction) | Department names are deliberately not on the not-a-person list, so "Engineering" mid-sentence is treated as a name |
-| "Did my onboarding checklist get completed?" | PUBLIC (known gap) | Should be PERSONAL. The self-record rule does not cover onboarding |
+| "Did my onboarding checklist get completed?" | PERSONAL | Requester's own onboarding record, even though "onboarding" is a policy topic |
 | "is dan on pto?" | PUBLIC (known gap) | Should be RESTRICTED. Lowercase names are not detected |
 | "What is the PTO policy in California?" | RESTRICTED (known over-restriction) | Places and brands look like names. Add them to the not-a-person list in `src/classifier/person-names.js` when they block real policy questions |
 
