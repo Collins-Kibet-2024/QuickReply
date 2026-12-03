@@ -38,6 +38,7 @@ const GENERAL_POLICY_QUESTIONS = [
   'What benefits does the Employee Assistance Program offer?',
   'How do I change my direct deposit',
   'How do I request time off in Workday?',
+  'Where is the onboarding checklist?',
 ];
 
 const SELF_RECORD_QUESTIONS = [
@@ -46,6 +47,7 @@ const SELF_RECORD_QUESTIONS = [
   'How many PTO days do I have left?',
   'Did my 401k enrollment go through?',
   'How much time off do I have left in Workday?',
+  'Did my onboarding checklist get completed?',
 ];
 
 // Leave and accommodation questions about someone other than the requester.
@@ -77,6 +79,9 @@ const OTHERS_RECORD_QUESTIONS = [
   'Thanks. Did Jen enroll in dental?',
   'Did Sarah request time off in Workday?',
   "What is Sarah's time off balance in Workday?",
+  "Where is Sarah's onboarding checklist?",
+  // Known over-restriction: department names are deliberately not on the not-a-person list.
+  'Where is the Engineering onboarding checklist?',
 ];
 
 const AMBIGUOUS_INPUTS = ['', '   ', 'salary', 'holidays'];
